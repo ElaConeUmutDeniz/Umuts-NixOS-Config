@@ -90,6 +90,7 @@
       pipes-rs
       polkit_gnome
       proton-vpn
+      gh
     ];
   };
   users.users.hayat = {
