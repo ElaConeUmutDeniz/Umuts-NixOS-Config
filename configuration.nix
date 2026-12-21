@@ -11,6 +11,30 @@
     dates = "weekly";
     options = "--delete-older-than 10d";
   };
+  fileSystems = {
+    "/" = {
+      options = ["compress=zstd"];
+    };
+
+    "/home" = {
+      options = ["compress=zstd"];
+    };
+
+    "/nix" = {
+      options = ["compress=zstd" "noatime"];
+    };
+
+    "/persist" = {
+      device = "/dev/disk/by-uuid/4d5a4ac0-5a24-46d0-8a6a-f2a52c27a966";
+      fsType = "btrfs";
+      options = [
+        "subvol=@persist"
+        "compress=zstd"
+        "noatime"
+      ];
+      neededForBoot = true;
+    };
+  };
   nixpkgs.config.allowUnfree = true;
   nix.settings.experimental-features = ["nix-command" "flakes"];
   nixpkgs.overlays = [
@@ -28,9 +52,6 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.tmp.cleanOnBoot = true;
   boot.kernelPackages = pkgs.linuxPackages_zen;
-  systemd.tpm2.enable = false; # Causes slow boot time and I don't use anything that depends on
-  systemd.units."dev-tpmrm0.device".enable = false;
-  systemd.services.systemd-tpm2-setup.enable = false;
   networking.hostName = "umut-nixos";
   networking.networkmanager.enable = true;
   networking.nameservers = [

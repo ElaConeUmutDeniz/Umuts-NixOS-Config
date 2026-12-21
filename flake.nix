@@ -11,8 +11,8 @@
       url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
     nix-vscode-extensions.url = "github:nix-community/nix-vscode-extensions/";
+    impermanence.url = "github:nix-community/impermanence";
   };
 
   outputs = {
@@ -21,6 +21,7 @@
     home-manager,
     stylix,
     nix-vscode-extensions,
+    impermanence,
     ...
   } @ inputs: {
     nixosConfigurations.umut-nixos = nixpkgs.lib.nixosSystem {
@@ -29,6 +30,7 @@
       modules = [
         ./configuration.nix
         home-manager.nixosModules.default
+        #impermanence.nixosModules.impermanence
         {
           home-manager = {
             useGlobalPkgs = true;

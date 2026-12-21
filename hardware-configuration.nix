@@ -8,7 +8,7 @@
     [ (modulesPath + "/installer/scan/not-detected.nix")
     ];
 
-  boot.initrd.availableKernelModules = [ "xhci_pci" "nvme" "usb_storage" "usbhid" "sd_mod" ];
+  boot.initrd.availableKernelModules = [ "xhci_pci" "nvme" "usbhid" ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-amd" ];
   boot.extraModulePackages = [ ];
@@ -17,12 +17,6 @@
     { device = "/dev/disk/by-uuid/4d5a4ac0-5a24-46d0-8a6a-f2a52c27a966";
       fsType = "btrfs";
       options = [ "subvol=@root" ];
-    };
-
-  fileSystems."/home" =
-    { device = "/dev/disk/by-uuid/4d5a4ac0-5a24-46d0-8a6a-f2a52c27a966";
-      fsType = "btrfs";
-      options = [ "subvol=@home" ];
     };
 
   fileSystems."/nix" =
@@ -41,6 +35,12 @@
     { device = "/dev/disk/by-uuid/4d5a4ac0-5a24-46d0-8a6a-f2a52c27a966";
       fsType = "btrfs";
       options = [ "subvol=@snapshots" ];
+    };
+
+  fileSystems."/home" =
+    { device = "/dev/disk/by-uuid/4d5a4ac0-5a24-46d0-8a6a-f2a52c27a966";
+      fsType = "btrfs";
+      options = [ "subvol=@home" ];
     };
 
   fileSystems."/boot" =
