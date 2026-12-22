@@ -65,8 +65,8 @@
   };
   programs.git = {
     enable = true;
-    settings.user.Name = "ElaConeUmutDeniz";
-    settings.user.Email = "umutdeni@proton.me";
+    settings.user.name = "ElaConeUmutDeniz";
+    settings.user.email = "umutdeni@proton.me";
   };
   stylix.targets.vscodium.enable = false;
   programs.vscodium = {
@@ -395,4 +395,5 @@
   home.sessionVariables = {
     EDITOR = "micro";
   };
+  home.packages = [inputs.quadra.packages.${pkgs.stdenv.hostPlatform.system}.quadra];
 }

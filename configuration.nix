@@ -94,8 +94,6 @@
       mcat
       typescript
       librewolf
-      wf-recorder
-      slurp
       cmatrix
       pipes-rs
       polkit_gnome
