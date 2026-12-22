@@ -63,6 +63,11 @@
     icon = "YouTube";
     type = "Application";
   };
+  programs.git = {
+    enable = true;
+    settings.user.Name = "ElaConeUmutDeniz";
+    settings.user.Email = "umutdeni@proton.me";
+  };
   stylix.targets.vscodium.enable = false;
   programs.vscodium = {
     enable = true;

@@ -6,35 +6,7 @@
   imports = [
     ./hardware-configuration.nix
   ];
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 10d";
-  };
-  fileSystems = {
-    "/" = {
-      options = ["compress=zstd"];
-    };
 
-    "/home" = {
-      options = ["compress=zstd"];
-    };
-
-    "/nix" = {
-      options = ["compress=zstd" "noatime"];
-    };
-
-    "/persist" = {
-      device = "/dev/disk/by-uuid/4d5a4ac0-5a24-46d0-8a6a-f2a52c27a966";
-      fsType = "btrfs";
-      options = [
-        "subvol=@persist"
-        "compress=zstd"
-        "noatime"
-      ];
-      neededForBoot = true;
-    };
-  };
   nixpkgs.config.allowUnfree = true;
   nix.settings.experimental-features = ["nix-command" "flakes"];
   nixpkgs.overlays = [
@@ -134,7 +106,6 @@
     kitty
     nixd
     alejandra
-    git
     file-roller
     libreoffice
   ];
