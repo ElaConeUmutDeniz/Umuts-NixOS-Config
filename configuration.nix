@@ -5,6 +5,7 @@
 }: {
   imports = [
     ./hardware-configuration.nix
+    inputs.umbriel.nixosModules.default
   ];
   nix.gc = {
     automatic = true;
@@ -30,8 +31,8 @@
   nixpkgs.overlays = [
     inputs.nix-vscode-extensions.overlays.default
   ];
+  programs.umbriel.enable = true;
   programs.zsh.enable = true;
-  programs.niri.enable = true;
   programs.appimage = {
     enable = true;
     binfmt = true;

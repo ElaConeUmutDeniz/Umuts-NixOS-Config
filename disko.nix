@@ -1,4 +1,5 @@
 {
+  disko.enableConfig = false; # It will be true in the installation time otherwise non assertive
   disko.devices = {
     disk = {
       main = {

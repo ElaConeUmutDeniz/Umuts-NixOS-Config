@@ -6,8 +6,9 @@
 }: {
   imports = [
     inputs.stylix.homeModules.stylix
+    inputs.noctalia.homeModules.default
+    inputs.umbriel.homeModules.default
   ];
-  xdg.configFile."niri/config.kdl".source = ./config/niri-config.kdl;
   stylix = {
     enable = true;
     overlays.enable = false;
@@ -62,6 +63,22 @@
     exec = "appimage-run /home/umut/Flow-Nightly_0.1.0-nightly.2125_linux-x64.AppImage"; # It has its own updater and doesn't have a package or flake.
     icon = "YouTube";
     type = "Application";
+  };
+  programs.umbriel = {
+    enable = true;
+    settings = {
+      general.autostart = ["noctalia"];
+      layout.gap = 5;
+      input.keyboard.layout = "tr";
+      keybinds = {
+        "Mod+T" = "spawn kitty";
+        "Mod+Q" = "window-close";
+        "Mod" = "spawn noctalia msg panel-toggle launcher";
+      };
+    };
+  };
+  programs.noctalia = {
+    enable = true;
   };
   stylix.targets.vscodium.enable = false;
   programs.vscodium = {
@@ -339,22 +356,6 @@
           text = "cat ~/.cache/weather";
         }
       ];
-    };
-  };
-  programs.fuzzel = {
-    enable = true;
-    settings = {
-      main = {
-        font = "Iosevka:size=11";
-        terminal = "kitty";
-        prompt = " ";
-        width = 43;
-        icon-theme = "rose-pine";
-        filter-desktop = "yes";
-      };
-      border = {
-        selection-radius = 10;
-      };
     };
   };
   programs.yazi = {

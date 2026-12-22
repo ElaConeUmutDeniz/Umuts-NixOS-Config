@@ -17,6 +17,8 @@
       url = "github:nix-community/disko/latest";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    noctalia.url = "github:noctalia-dev/noctalia/cachix";
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
   };
 
   outputs = {
@@ -25,6 +27,7 @@
     home-manager,
     stylix,
     nix-vscode-extensions,
+    disko,
     ...
   } @ inputs: {
     nixosConfigurations.umut-nixos = nixpkgs.lib.nixosSystem {
@@ -33,6 +36,8 @@
       modules = [
         ./configuration.nix
         home-manager.nixosModules.default
+        disko.nixosModules.disko
+        ./disko.nix
         {
           home-manager = {
             useGlobalPkgs = true;
@@ -44,5 +49,9 @@
         }
       ];
     };
+  };
+  nixConfig = {
+    extra-substituters = ["https://noctalia.cachix.org"];
+    extra-trusted-public-keys = ["noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="];
   };
 }
