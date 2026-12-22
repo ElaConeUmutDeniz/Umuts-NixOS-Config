@@ -6,7 +6,24 @@
   imports = [
     ./hardware-configuration.nix
   ];
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 10d";
+  };
+  fileSystems = {
+    "/" = {
+      options = ["compress=zstd"];
+    };
 
+    "/home" = {
+      options = ["compress=zstd"];
+    };
+
+    "/nix" = {
+      options = ["compress=zstd" "noatime"];
+    };
+  };
   nixpkgs.config.allowUnfree = true;
   nix.settings.experimental-features = ["nix-command" "flakes"];
   nixpkgs.overlays = [
