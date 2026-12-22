@@ -100,6 +100,7 @@
       polkit_gnome
       proton-vpn
       gh
+      git
     ];
   };
   users.users.hayat = {

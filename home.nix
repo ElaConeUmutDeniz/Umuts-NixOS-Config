@@ -63,13 +63,6 @@
     icon = "YouTube";
     type = "Application";
   };
-  programs.git = {
-    enable = true;
-    settings = {
-      user.name = "ElaConeUmutDeniz";
-      user.email = "umutdeni@proton.me";
-    };
-  };
   stylix.targets.vscodium.enable = false;
   programs.vscodium = {
     enable = true;
@@ -388,7 +381,6 @@
   };
   stylix.targets.cava.rainbow.enable = true;
   home.stateVersion = "26.05";
-
   home.pointerCursor = {
     enable = true;
     package = pkgs.rose-pine-cursor;
