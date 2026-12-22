@@ -11,6 +11,7 @@
     dates = "weekly";
     options = "--delete-older-than 10d";
   };
+
   fileSystems = {
     "/" = {
       options = ["compress=zstd"];
